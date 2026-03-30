@@ -1,0 +1,119 @@
+<html>
+<head>
+    <title>Charity Presentation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #1abc9c, #3498db, #9b59b6, #e74c3c);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide {
+            display: none;
+            padding: 50px;
+            color: white;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            background: #000;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="slide active">
+    <h1>Charity Organization Website</h1>
+    <p>Helping Hands Charity</p>
+    <p>Name: Your Name</p>
+    <p>Course: Your Course</p>
+</div>
+
+<div class="slide">
+    <h1>Introduction</h1>
+    <p>A charity website helps NGOs connect with people.</p>
+    <p>Users can donate online.</p>
+    <p>It increases social awareness.</p>
+
+    <h3>Marathi:</h3>
+    <p>Charity website मुळे लोकांना NGO बद्दल माहिती मिळते.</p>
+</div>
+
+<div class="slide">
+    <h1>Technologies Used</h1>
+    <p>HTML - Structure</p>
+    <p>CSS - Design</p>
+    <p>JavaScript - Interactivity</p>
+</div>
+
+<div class="slide">
+    <h1>Features</h1>
+    <p>Home, About, Contact</p>
+    <p>Donation Form</p>
+    <p>Navigation Menu</p>
+</div>
+
+<div class="slide">
+    <h1>Conclusion</h1>
+    <p>Helps people donate easily.</p>
+    <p>Improves communication.</p>
+    <p>Can be upgraded in future.</p>
+</div>
+
+<button onclick="prevSlide()">Previous</button>
+<button onclick="nextSlide()">Next</button>
+
+<script>
+let current = 0;
+let slides = document.querySelectorAll('.slide');
+
+function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+function nextSlide() {
+    current++;
+    if (current >= slides.length) current = 0;
+    showSlide(current);
+}
+
+function prevSlide() {
+    current--;
+    if (current < 0) current = slides.length - 1;
+    showSlide(current);
+}
+</script>
+
+</body>
+</html>
